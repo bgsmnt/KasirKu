@@ -1,41 +1,43 @@
-import { Search, Bell } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 
-export function Navbar() {
+export default function Navbar() {
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border bg-white px-6">
-      <div className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight text-ink">
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald shadow-[0_0_0_4px_theme(colors.emerald.tint)]" />
-        KasirKu
+    <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-zinc-800 bg-zinc-950 px-6">
+      {/* Search */}
+      <div className="relative w-full max-w-sm">
+        <Search
+          size={18}
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"
+        />
+
+        <input
+          type="text"
+          placeholder="Search..."
+          className="w-full rounded-xl border border-zinc-700 bg-zinc-900 py-2 pl-10 pr-4 text-sm text-white outline-none transition focus:border-blue-500"
+        />
       </div>
 
+      {/* Right */}
       <div className="flex items-center gap-4">
-        <div className="flex w-[280px] items-center gap-2 rounded-[10px] border border-dashed border-border bg-paper px-3.5 py-2 text-muted">
-          <Search size={14} />
-          <input
-            type="text"
-            placeholder="Cari produk, transaksi..."
-            className="w-full bg-transparent text-[13px] text-ink outline-none placeholder:text-muted"
-          />
-        </div>
-
-        <button
-          type="button"
-          aria-label="Notifikasi"
-          className="relative flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-border bg-white text-ink transition hover:bg-paper"
-        >
-          <Bell size={17} />
-          <span className="absolute right-[7px] top-[6px] h-[7px] w-[7px] rounded-full border-[1.5px] border-white bg-redsoft" />
+        <button className="rounded-xl border border-zinc-700 bg-zinc-900 p-2 transition hover:bg-zinc-800">
+          <Bell size={20} />
         </button>
 
-        <button
-          type="button"
-          className="flex items-center gap-2.5 rounded-[10px] border border-border py-1.5 pl-1.5 pr-3"
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-linear-to-br from-emerald to-ink-3 text-xs font-bold text-white">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 font-semibold">
             B
-          </span>
-          <span className="text-[13px] font-semibold text-ink">Admin</span>
-        </button>
+          </div>
+
+          <div className="hidden md:block">
+            <h3 className="text-sm font-semibold text-white">
+              Bagus
+            </h3>
+
+            <p className="text-xs text-zinc-400">
+              Administrator
+            </p>
+          </div>
+        </div>
       </div>
     </header>
   );
